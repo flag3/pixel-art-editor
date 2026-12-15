@@ -56,7 +56,9 @@ export const usePanZoom = ({ cols, onGestureStart }: UsePanZoomOptions): PanZoom
     (next: ViewTransform) => {
       const container = containerRef.current;
       const content = contentRef.current;
-      if (!container || !content) return;
+      if (!container || !content) {
+        return;
+      }
 
       const contentW = content.offsetWidth;
       const contentH = content.offsetHeight;
@@ -77,7 +79,9 @@ export const usePanZoom = ({ cols, onGestureStart }: UsePanZoomOptions): PanZoom
 
   const onTouchStart = useCallback(
     (event: React.TouchEvent) => {
-      if (event.touches.length !== 2 || !containerRef.current) return;
+      if (event.touches.length !== 2 || !containerRef.current) {
+        return;
+      }
       onGestureStart();
       pinchRef.current = measurePinch(event.touches, containerRef.current);
     },
@@ -87,9 +91,13 @@ export const usePanZoom = ({ cols, onGestureStart }: UsePanZoomOptions): PanZoom
   const onTouchMove = useCallback(
     (event: React.TouchEvent) => {
       const from = pinchRef.current;
-      if (event.touches.length !== 2 || !from || !containerRef.current) return;
+      if (event.touches.length !== 2 || !from || !containerRef.current) {
+        return;
+      }
       const to = measurePinch(event.touches, containerRef.current);
-      if (from.dist === 0) return;
+      if (from.dist === 0) {
+        return;
+      }
       pinchRef.current = to;
       setTransform(pinchViewTransform(transformRef.current, from, to));
     },
@@ -107,7 +115,9 @@ export const usePanZoom = ({ cols, onGestureStart }: UsePanZoomOptions): PanZoom
   // wheel events are passive and cannot preventDefault browser zoom.
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) {
+      return;
+    }
 
     const onWheel = (event: WheelEvent) => {
       const current = transformRef.current;

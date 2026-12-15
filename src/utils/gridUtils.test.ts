@@ -44,7 +44,7 @@ describe("getLinePoints", () => {
   test("leaves no gaps on a shallow line", () => {
     const points = getLinePoints(0, 0, 6, 2);
     expect(points[0]).toEqual([0, 0]);
-    expect(points[points.length - 1]).toEqual([6, 2]);
+    expect(points.at(-1)).toEqual([6, 2]);
     for (let i = 1; i < points.length; i++) {
       const [prevX, prevY] = points[i - 1];
       const [x, y] = points[i];
@@ -56,7 +56,7 @@ describe("getLinePoints", () => {
   test("leaves no gaps on a steep line", () => {
     const points = getLinePoints(0, 0, 2, 7);
     expect(points[0]).toEqual([0, 0]);
-    expect(points[points.length - 1]).toEqual([2, 7]);
+    expect(points.at(-1)).toEqual([2, 7]);
     for (let i = 1; i < points.length; i++) {
       const [prevX, prevY] = points[i - 1];
       const [x, y] = points[i];

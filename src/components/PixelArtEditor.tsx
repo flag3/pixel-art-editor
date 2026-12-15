@@ -38,7 +38,7 @@ const DecodeIcon = () => <Icon icon="material-symbols:arrow-upward" />;
 interface SelectFieldProps<T extends string> {
   label: string;
   value: T;
-  options: SelectOption<T>[];
+  options: Array<SelectOption<T>>;
   onChange: (value: T) => void;
 }
 
@@ -96,7 +96,7 @@ export default function PixelArtEditor() {
   };
 
   const handlePaintCells = useCallback(
-    (cells: CellPoint[]) => {
+    (cells: Array<CellPoint>) => {
       const newPixels = pixels.map((column) => column.slice());
       for (const [x, y] of cells) {
         if (newPixels[x]?.[y] !== undefined) {

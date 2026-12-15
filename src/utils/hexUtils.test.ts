@@ -291,7 +291,7 @@ const testFourColorPixel = [
     "white",
     "white",
   ],
-] as Color[][];
+] as Array<Array<Color>>;
 
 const testTwoColorPixel = [
   [
@@ -582,7 +582,7 @@ const testTwoColorPixel = [
     "white",
     "white",
   ],
-] as Color[][];
+] as Array<Array<Color>>;
 
 describe("hexUtils", () => {
   describe("pixelsToHex", () => {

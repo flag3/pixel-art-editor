@@ -4,8 +4,8 @@ import { getLinePoints, type CellPoint } from "../utils/gridUtils";
 import { useCallback, useEffect, useRef } from "react";
 
 interface GridProps {
-  pixels: Color[][];
-  onPaintCells: (cells: CellPoint[]) => void;
+  pixels: Array<Array<Color>>;
+  onPaintCells: (cells: Array<CellPoint>) => void;
 }
 
 export const Grid = ({ pixels, onPaintCells }: GridProps) => {
@@ -15,7 +15,7 @@ export const Grid = ({ pixels, onPaintCells }: GridProps) => {
   // Cells of the in-progress stroke. The full stroke is re-sent on every move:
   // mouseenter updates are batched at low priority, so a per-segment paint can
   // read stale pixels and drop earlier segments — the full stroke converges.
-  const strokeRef = useRef<CellPoint[]>([]);
+  const strokeRef = useRef<Array<CellPoint>>([]);
   // Touch paint is deferred to the first move (or tap release) so the first
   // finger of a pinch gesture never leaves a stray dot.
   const pendingTouchRef = useRef<CellPoint | null>(null);
@@ -45,11 +45,15 @@ export const Grid = ({ pixels, onPaintCells }: GridProps) => {
   }, [width, height, reset]);
 
   const handleMove = (x: number, y: number) => {
-    if (!isDrawingRef.current) return;
+    if (!isDrawingRef.current) {
+      return;
+    }
 
     const stroke = strokeRef.current;
-    const lastCell = stroke[stroke.length - 1];
-    if (lastCell && lastCell[0] === x && lastCell[1] === y) return;
+    const lastCell = stroke.at(-1);
+    if (lastCell && lastCell[0] === x && lastCell[1] === y) {
+      return;
+    }
 
     // Interpolate from the previously painted cell so fast drags leave no gaps
     const segment = lastCell
@@ -87,11 +91,15 @@ export const Grid = ({ pixels, onPaintCells }: GridProps) => {
                   onMouseEnter={() => handleMove(xIndex, yIndex)}
                   onTouchStart={(e) => {
                     // A multi-touch start is a pan/zoom gesture, not a new stroke
-                    if (e.touches.length > 1) return;
+                    if (e.touches.length > 1) {
+                      return;
+                    }
                     pendingTouchRef.current = [xIndex, yIndex];
                   }}
                   onTouchMove={(e) => {
-                    if (e.touches.length > 1) return;
+                    if (e.touches.length > 1) {
+                      return;
+                    }
                     const pending = pendingTouchRef.current;
                     if (pending) {
                       pendingTouchRef.current = null;
@@ -100,8 +108,8 @@ export const Grid = ({ pixels, onPaintCells }: GridProps) => {
                     const touch = e.touches[0];
                     const element = document.elementFromPoint(touch.clientX, touch.clientY);
                     if (element && element.classList.contains("pixel")) {
-                      const x = parseInt(element.getAttribute("data-x")!, 10);
-                      const y = parseInt(element.getAttribute("data-y")!, 10);
+                      const x = Number.parseInt(element.getAttribute("data-x")!, 10);
+                      const y = Number.parseInt(element.getAttribute("data-y")!, 10);
                       handleMove(x, y);
                     }
                   }}

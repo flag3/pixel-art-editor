@@ -5,7 +5,7 @@ import { createColorMatcher } from "../utils/colorUtils";
 interface UseFileUploadProps {
   colorCount: ColorCount;
   gridSize: Size;
-  applyChange: (newPixels: Color[][]) => void;
+  applyChange: (newPixels: Array<Array<Color>>) => void;
   onError: (message: string) => void;
 }
 
@@ -21,7 +21,9 @@ export const useFileUpload = ({
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     if (!file.type.startsWith("image/")) {
       onError("Please upload an image file.");
@@ -44,7 +46,7 @@ export const useFileUpload = ({
 
       const { data } = ctx.getImageData(0, 0, gridSize.width, gridSize.height);
       const toClosestColor = createColorMatcher(colorCount);
-      const newPixels: Color[][] = Array.from({ length: gridSize.width }, (_, x) =>
+      const newPixels: Array<Array<Color>> = Array.from({ length: gridSize.width }, (_, x) =>
         Array.from({ length: gridSize.height }, (_, y) => {
           const offset = (y * gridSize.width + x) * 4;
           return toClosestColor(data[offset], data[offset + 1], data[offset + 2]);

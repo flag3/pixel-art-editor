@@ -5,13 +5,13 @@ import { compressGen2 } from "./gen2Compressor";
 import { decompressGen2 } from "./gen2Decompressor";
 
 export const hexToBytes = (hex: string): Uint8Array => {
-  const cleanHex = hex.replace(/\s+/g, "").replace(/^0x/i, "").toUpperCase();
+  const cleanHex = hex.replaceAll(/\s+/g, "").replace(/^0x/i, "").toUpperCase();
   if (!/^[0-9A-F]*$/.test(cleanHex) || cleanHex.length % 2 !== 0) {
     throw new Error("Invalid hex string");
   }
   const bytes = new Uint8Array(cleanHex.length / 2);
   for (let i = 0; i < cleanHex.length; i += 2) {
-    bytes[i / 2] = parseInt(cleanHex.slice(i, i + 2), 16);
+    bytes[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
   }
   return bytes;
 };
@@ -28,7 +28,11 @@ const COLOR_BITS: Record<Color, [number, number]> = {
   black: [1, 1],
 };
 
-const BITS_TO_COLOR: Record<string, Color> = {
+interface BitsToColorMap {
+  readonly [bits: string]: Color;
+}
+
+const BITS_TO_COLOR: BitsToColorMap = {
   "00": "white",
   "10": "lightgray",
   "01": "darkgray",
@@ -41,11 +45,11 @@ export interface ValidationResult<T> {
   error?: string;
 }
 
-export interface DecompressionResult extends ValidationResult<Color[][]> {
+export interface DecompressionResult extends ValidationResult<Array<Array<Color>>> {
   detectedSize?: Size;
 }
 
-export const createInitialPixels = (size: Size): Color[][] => {
+export const createInitialPixels = (size: Size): Array<Array<Color>> => {
   return Array.from({ length: size.width }, () =>
     Array.from({ length: size.height }, () => "white" as Color),
   );
@@ -83,12 +87,12 @@ const forEachTile = (
 };
 
 export const pixelsToHex = (
-  pixels: Color[][],
+  pixels: Array<Array<Color>>,
   tileOrder: TileOrder,
   colorCount: ColorCount,
   compression: Compression = "none",
 ): string => {
-  const result: string[] = [];
+  const result: Array<string> = [];
   const width = pixels.length;
   const height = pixels[0].length;
 
@@ -101,11 +105,13 @@ export const pixelsToHex = (
         bin1 += bit1;
         bin2 += bit2;
       }
-      if (colorCount == 4) {
-        result.push(parseInt(bin1, 2).toString(16).padStart(2, "0").toUpperCase());
-        result.push(parseInt(bin2, 2).toString(16).padStart(2, "0").toUpperCase());
+      if (colorCount === 4) {
+        result.push(
+          Number.parseInt(bin1, 2).toString(16).padStart(2, "0").toUpperCase(),
+          Number.parseInt(bin2, 2).toString(16).padStart(2, "0").toUpperCase(),
+        );
       } else {
-        result.push(parseInt(bin2, 2).toString(16).padStart(2, "0").toUpperCase());
+        result.push(Number.parseInt(bin2, 2).toString(16).padStart(2, "0").toUpperCase());
       }
     }
   };
@@ -135,8 +141,8 @@ export const hexToPixels = (
   size: Size,
   tileOrder: TileOrder,
   colorCount: ColorCount,
-): ValidationResult<Color[][]> => {
-  const cleanedHexValue = hex.replace(/\s+/g, "");
+): ValidationResult<Array<Array<Color>>> => {
+  const cleanedHexValue = hex.replaceAll(/\s+/g, "");
   if (/[^a-fA-F0-9]/.test(cleanedHexValue)) {
     return { success: false, error: "Invalid characters detected in the HEX string." };
   }
@@ -144,9 +150,9 @@ export const hexToPixels = (
     return { success: false, error: "The HEX string has an odd number of characters." };
   }
 
-  let hexArray: string[] = [];
+  let hexArray: Array<string> = [];
   for (let i = 0; i < cleanedHexValue.length; i += 2) {
-    hexArray.push(cleanedHexValue.substring(i, i + 2));
+    hexArray.push(cleanedHexValue.slice(i, i + 2));
   }
 
   if (colorCount === 2) {
@@ -168,10 +174,10 @@ export const hexToPixels = (
 
   const convertHexToBlock = (x_start: number, y_start: number) => {
     for (let y = y_start; y < y_start + 8; y++) {
-      const bin1 = parseInt(hexArray[hexIndex], 16).toString(2).padStart(8, "0");
+      const bin1 = Number.parseInt(hexArray[hexIndex], 16).toString(2).padStart(8, "0");
       hexIndex++;
 
-      const bin2 = parseInt(hexArray[hexIndex], 16).toString(2).padStart(8, "0");
+      const bin2 = Number.parseInt(hexArray[hexIndex], 16).toString(2).padStart(8, "0");
       hexIndex++;
 
       for (let x = x_start; x < x_start + 8; x++) {

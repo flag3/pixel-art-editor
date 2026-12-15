@@ -256,8 +256,5 @@ describe("Gen2 Round-trip Compatibility", () => {
     // This demonstrates that while the data round-trips correctly,
     // the compressed format may not be byte-for-byte identical
     // (different compression algorithms can produce different outputs for the same input)
-    console.log(`Original compressed: ${originalCompressed.length} bytes`);
-    console.log(`Recompressed: ${recompressed.length} bytes`);
-    console.log(`Data is functionally equivalent: ${decompressed.length} bytes`);
   });
 });

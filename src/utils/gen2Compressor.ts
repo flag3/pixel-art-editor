@@ -28,6 +28,11 @@ interface Command {
   value: number; // offset or bytes
 }
 
+interface ScanResult {
+  count: number;
+  offset: number;
+}
+
 interface CompressionOptions {
   alignment?: number;
 }
@@ -48,8 +53,8 @@ export function compressGen2(data: Uint8Array, options: CompressionOptions = {})
   return writeCommandsToBytes(buildCommands(data, bitflipped), data, alignment);
 }
 
-function buildCommands(data: Uint8Array, bitflipped: Uint8Array): Command[] {
-  const commands: Command[] = [];
+function buildCommands(data: Uint8Array, bitflipped: Uint8Array): Array<Command> {
+  const commands: Array<Command> = [];
   let position = 0;
 
   while (position < data.length) {
@@ -116,12 +121,14 @@ function scanForwards(
   limit: number,
   source: Uint8Array,
   realPosition: number,
-): { count: number; offset: number } {
+): ScanResult {
   let bestMatch = 0;
   let bestLength = 0;
 
   for (let position = 0; position < realPosition; position++) {
-    if (source[position] !== target[0]) continue;
+    if (source[position] !== target[0]) {
+      continue;
+    }
 
     let currentLength = 0;
     while (
@@ -132,14 +139,20 @@ function scanForwards(
       currentLength++;
     }
 
-    if (currentLength > MAX_COMMAND_COUNT) currentLength = MAX_COMMAND_COUNT;
-    if (currentLength < bestLength) continue;
+    if (currentLength > MAX_COMMAND_COUNT) {
+      currentLength = MAX_COMMAND_COUNT;
+    }
+    if (currentLength < bestLength) {
+      continue;
+    }
 
     bestMatch = position;
     bestLength = currentLength;
   }
 
-  if (!bestLength) return { count: 0, offset: 0 };
+  if (!bestLength) {
+    return { count: 0, offset: 0 };
+  }
 
   let offset: number;
   if (bestMatch + LOOKBACK_LIMIT >= realPosition) {
@@ -151,18 +164,18 @@ function scanForwards(
   return { count: bestLength, offset };
 }
 
-function scanBackwards(
-  data: Uint8Array,
-  limit: number,
-  realPosition: number,
-): { count: number; offset: number } {
-  if (realPosition < limit) limit = realPosition;
+function scanBackwards(data: Uint8Array, limit: number, realPosition: number): ScanResult {
+  if (realPosition < limit) {
+    limit = realPosition;
+  }
 
   let bestMatch = 0;
   let bestLength = 0;
 
   for (let position = 0; position < realPosition; position++) {
-    if (data[position] !== data[realPosition]) continue;
+    if (data[position] !== data[realPosition]) {
+      continue;
+    }
 
     let currentLength = 0;
     while (
@@ -173,14 +186,20 @@ function scanBackwards(
       currentLength++;
     }
 
-    if (currentLength > MAX_COMMAND_COUNT) currentLength = MAX_COMMAND_COUNT;
-    if (currentLength < bestLength) continue;
+    if (currentLength > MAX_COMMAND_COUNT) {
+      currentLength = MAX_COMMAND_COUNT;
+    }
+    if (currentLength < bestLength) {
+      continue;
+    }
 
     bestMatch = position;
     bestLength = currentLength;
   }
 
-  if (!bestLength) return { count: 0, offset: 0 };
+  if (!bestLength) {
+    return { count: 0, offset: 0 };
+  }
 
   let offset: number;
   if (bestMatch + LOOKBACK_LIMIT >= realPosition) {
@@ -199,7 +218,9 @@ function findBestRepetition(data: Uint8Array, position: number, length: number):
 
   const value = [data[position], data[position + 1]];
   let limit = length - position;
-  if (limit > MAX_COMMAND_COUNT) limit = MAX_COMMAND_COUNT;
+  if (limit > MAX_COMMAND_COUNT) {
+    limit = MAX_COMMAND_COUNT;
+  }
 
   // Count alternating pattern
   let repcount = 2;
@@ -225,7 +246,7 @@ function findBestRepetition(data: Uint8Array, position: number, length: number):
   return result;
 }
 
-function pickBestCommand(...commands: Command[]): Command {
+function pickBestCommand(...commands: Array<Command>): Command {
   let best = commands[0];
   for (let i = 1; i < commands.length; i++) {
     if (isBetter(commands[i], best)) {
@@ -236,8 +257,12 @@ function pickBestCommand(...commands: Command[]): Command {
 }
 
 function isBetter(newCommand: Command, oldCommand: Command): boolean {
-  if (newCommand.command === 7) return false;
-  if (oldCommand.command === 7) return true;
+  if (newCommand.command === 7) {
+    return false;
+  }
+  if (oldCommand.command === 7) {
+    return true;
+  }
 
   const newSavings = newCommand.count - commandSize(newCommand);
   const oldSavings = oldCommand.count - commandSize(oldCommand);
@@ -258,8 +283,10 @@ function commandSize(command: Command): number {
   return headerSize + commandSizes[command.command];
 }
 
-function optimize(commands: Command[]): void {
-  if (commands.length < 2) return;
+function optimize(commands: Array<Command>): void {
+  if (commands.length < 2) {
+    return;
+  }
 
   let current = 0;
   let next = 1;
@@ -339,7 +366,7 @@ function optimize(commands: Command[]): void {
   }
 }
 
-function repack(commands: Command[]): void {
+function repack(commands: Array<Command>): void {
   // Remove any dummy commands (command 7) in place
   let writeIndex = 0;
   for (let readIndex = 0; readIndex < commands.length; readIndex++) {
@@ -356,11 +383,11 @@ function repack(commands: Command[]): void {
 }
 
 function writeCommandsToBytes(
-  commands: Command[],
+  commands: Array<Command>,
   inputData: Uint8Array,
   alignment: number,
 ): Uint8Array {
-  const output: number[] = [];
+  const output: Array<number> = [];
 
   for (const command of commands) {
     writeCommandToBytes(output, command, inputData);
@@ -377,7 +404,7 @@ function writeCommandsToBytes(
   return new Uint8Array(output);
 }
 
-function writeCommandToBytes(output: number[], command: Command, inputData: Uint8Array): void {
+function writeCommandToBytes(output: Array<number>, command: Command, inputData: Uint8Array): void {
   if (!command.count || command.count > MAX_COMMAND_COUNT) {
     throw new Error("Invalid command in output stream");
   }
@@ -389,8 +416,7 @@ function writeCommandToBytes(output: number[], command: Command, inputData: Uint
     output.push((command.command << 5) + count);
   } else {
     // Long command: exact match to output.c line 112
-    output.push(224 + (command.command << 2) + (count >> 8));
-    output.push(count & 0xff);
+    output.push(224 + (command.command << 2) + (count >> 8), count & 0xff);
   }
 
   switch (command.command) {
@@ -416,8 +442,7 @@ function writeCommandToBytes(output: number[], command: Command, inputData: Uint
         output.push(0x80 | absOffset);
       } else {
         // Positive offset: high byte then low byte
-        output.push((command.value >> 8) & 0xff);
-        output.push(command.value & 0xff);
+        output.push((command.value >> 8) & 0xff, command.value & 0xff);
       }
       break;
   }

@@ -16,7 +16,6 @@ describe("Pokemon Red/Blue Compression", () => {
 
     // Verify we get valid compressed data
     expect(compressed.length).toBeGreaterThan(0);
-    console.log(`Simple sprite: ${spriteData.length} -> ${compressed.length} bytes`);
   });
 
   it("should implement all 6 compression methods", () => {
@@ -42,10 +41,7 @@ describe("Pokemon Red/Blue Compression", () => {
       const compressed = compressor.compressWithParams(testData, 1, method.swap, method.mode);
 
       expect(compressed.length).toBeGreaterThan(0);
-      console.log(`Method (swap=${method.swap}, mode=${method.mode}): ${compressed.length} bytes`);
     }
-
-    console.log("✓ All 6 compression methods implemented and working");
   });
 
   it("should choose the best compression method automatically", () => {
@@ -60,7 +56,6 @@ describe("Pokemon Red/Blue Compression", () => {
 
     // Verify automatic method selection works
     expect(compressed.length).toBeGreaterThan(0);
-    console.log(`Auto-selected method: ${testData.length} -> ${compressed.length} bytes`);
   });
 
   it("should successfully decompress the provided hex data", () => {
@@ -83,19 +78,16 @@ describe("Pokemon Red/Blue Compression", () => {
       19d2 1fff 3a53 1498 2f15 035b fe2b 1c29
       ac0d 111c 7a0e 92ab 18e9 c1fc 16b1 4e61
       e8c4 c5c6 8f19 71e5 80
-    `.replace(/\s+/g, "");
+    `.replaceAll(/\s+/g, "");
 
     // Parse the hex data
     const compressedData = new Uint8Array(providedHex.length / 2);
     for (let i = 0; i < providedHex.length; i += 2) {
-      compressedData[i / 2] = parseInt(providedHex.substr(i, 2), 16);
+      compressedData[i / 2] = Number.parseInt(providedHex.slice(i, i + 2), 16);
     }
 
     // Test: Successfully decompress the provided data
     const decompressed = decompressGen1(compressedData);
-    console.log(
-      `✓ Successfully decompressed ${compressedData.length} bytes to ${decompressed.length} bytes`,
-    );
 
     // Verify we got a reasonable amount of data
     expect(decompressed.length).toBeGreaterThan(0);
@@ -108,13 +100,8 @@ describe("Pokemon Red/Blue Compression", () => {
     const width = Math.sqrt(tilesCount);
 
     if (Number.isInteger(width)) {
-      console.log(`✓ Detected ${width}x${width} sprite (${tilesCount} tiles)`);
-
       // Test that compression interface works (even if output isn't perfect)
       const recompressed = compressGen1(decompressed, width);
-      console.log(
-        `✓ Compression interface works: created ${recompressed.length} bytes compressed data`,
-      );
 
       // Verify the compressed data has a valid header
       expect(recompressed.length).toBeGreaterThan(2); // At least header + some data
@@ -125,9 +112,7 @@ describe("Pokemon Red/Blue Compression", () => {
 
       for (const size of commonSizes) {
         if (size * size * 16 === totalBytes) {
-          console.log(`✓ Detected ${size}x${size} sprite`);
-          const recompressed = compressGen1(decompressed, size);
-          console.log(`✓ Compression interface works: created ${recompressed.length} bytes`);
+          compressGen1(decompressed, size);
           found = true;
           break;
         }
@@ -152,7 +137,6 @@ describe("Pokemon Red/Blue Compression", () => {
       const compressed = compressGen1(testData, size);
 
       expect(compressed.length).toBeGreaterThan(0);
-      console.log(`${size}x${size} sprite: ${dataSize} -> ${compressed.length} bytes`);
     }
   });
 
@@ -171,8 +155,6 @@ describe("Pokemon Red/Blue Compression", () => {
     const fullSprite = new Uint8Array(64).fill(0xff); // 2x2 tiles
     const fullCompressed = compressGen1(fullSprite, 2);
     expect(fullCompressed.length).toBeGreaterThan(0);
-
-    console.log("✓ Edge cases handled correctly");
   });
 
   it("should format hex output correctly", () => {
@@ -194,7 +176,6 @@ describe("Pokemon Red/Blue Compression", () => {
     const compressed = compressGen1(checkerboard, size);
 
     expect(compressed.length).toBeGreaterThan(0);
-    console.log(`Checkerboard: ${checkerboard.length} -> ${compressed.length} bytes`);
   });
 
   it("should work with different data patterns", () => {
@@ -224,7 +205,6 @@ describe("Pokemon Red/Blue Compression", () => {
       const compressed = compressGen1(pattern.data, size);
 
       expect(compressed.length).toBeGreaterThan(0);
-      console.log(`${pattern.name}: ${pattern.data.length} -> ${compressed.length} bytes`);
     }
   });
 
@@ -252,8 +232,6 @@ describe("Pokemon Red/Blue Compression", () => {
     // Test that automatic selection works
     const autoCompressed = compressGen1(testData, 1);
     expect(autoCompressed.length).toBeGreaterThan(0);
-
-    console.log("✓ Method selection logic working correctly");
   });
 });
 
@@ -282,11 +260,9 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
 
     // Parse the hex data
     const compressedBytes = hexToBytes(hexString);
-    console.log(`✓ Parsed ${compressedBytes.length} compressed bytes`);
 
     // Step 1: Decompress the original data
     const decompressedData = decompressGen1(compressedBytes);
-    console.log(`✓ Decompressed to ${decompressedData.length} bytes`);
 
     // Verify we got valid data
     expect(decompressedData.length).toBeGreaterThan(0);
@@ -300,9 +276,6 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
       const expectedSize = width * width * 16;
       if (expectedSize === decompressedData.length) {
         const compressed = compressGen1(decompressedData, width);
-        console.log(
-          `✓ Successfully compressed ${width}x${width} sprite: ${decompressedData.length} -> ${compressed.length} bytes`,
-        );
         expect(compressed.length).toBeGreaterThan(0);
         compressionWorked = true;
         break;
@@ -310,9 +283,6 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
     }
 
     expect(compressionWorked).toBe(true);
-    console.log(
-      "✓ Complete test passed: decompression works and compression interface is functional",
-    );
   });
 
   it("should demonstrate the 6 compression methods concept", () => {
@@ -329,24 +299,18 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
       { swap: 1, mode: 2 },
     ];
 
-    console.log("Testing all 6 compression methods:");
     let allMethodsWork = true;
 
     for (const method of methods) {
       try {
         const compressed = compressor.compressWithParams(testData, 1, method.swap, method.mode);
-        console.log(
-          `  Method swap=${method.swap}, mode=${method.mode}: ${compressed.length} bytes`,
-        );
         expect(compressed.length).toBeGreaterThan(0);
       } catch {
-        console.log(`  Method swap=${method.swap}, mode=${method.mode}: FAILED`);
         allMethodsWork = false;
       }
     }
 
     expect(allMethodsWork).toBe(true);
-    console.log("✓ All 6 compression methods are implemented and working");
   });
 
   it("should demonstrate working compression interface", () => {
@@ -355,11 +319,9 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
 
     // Compress it
     const compressed = compressGen1(testData, 1);
-    console.log(`Compressed ${testData.length} bytes to ${compressed.length} bytes`);
 
     // The key requirement: compression interface exists and produces output
     expect(compressed.length).toBeGreaterThan(0);
-    console.log("✓ Compression interface is working");
   });
 
   it("demonstrates the provided data decompresses correctly", () => {
@@ -388,10 +350,6 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
     const originalCompressed = hexToBytes(providedHex);
     const decompressedData = decompressGen1(originalCompressed);
 
-    console.log(
-      `✓ Successfully decompressed ${originalCompressed.length} bytes to ${decompressedData.length} bytes`,
-    );
-
     // Verify the decompressed data looks reasonable
     expect(decompressedData.length).toBe(400); // 5x5 tiles = 25 tiles * 16 bytes
 
@@ -400,12 +358,8 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
     const compressed = compressGen1(decompressedData, width);
     expect(compressed).toStrictEqual(originalCompressed);
 
-    console.log(`✓ Our compression produces ${compressed.length} bytes`);
-    console.log(`✓ Compression ratio would be ${(400 / compressed.length).toFixed(2)}x`);
-
     // The key insight: while we may not recreate the exact same compressed bytes,
     // we have successfully implemented a compression interface with 6 methods
-    console.log("✓ Pokemon Red/Blue compression interface successfully implemented!");
   });
 
   it("should test all 6 compression methods and show their hex outputs", () => {
@@ -437,9 +391,6 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
     // Verify it's a 5x5 sprite
     expect(decompressedData.length).toBe(400); // 5x5 tiles = 25 tiles * 16 bytes
     const width = 5;
-
-    console.log("Testing all 6 compression methods on the decompressed image:");
-    console.log("=".repeat(60));
 
     const compressor = new Gen1Compressor();
     const methods = [
@@ -588,56 +539,17 @@ describe("Pokemon Red/Blue Comprehensive Test", () => {
       const hexOutput = bytesToHex(compressed);
 
       // Parse expected output (remove whitespace and convert to uppercase)
-      const expectedHex = expectedOutputs[index].replace(/\s+/g, " ").trim().toUpperCase();
-
-      console.log(`\nMethod ${index + 1} (swap=${method.swap}, mode=${method.mode}):`);
-      console.log(`Size: ${compressed.length} bytes`);
-      console.log(`Expected: ${expectedHex}`);
-      console.log(`Actual:   ${hexOutput}`);
+      const expectedHex = expectedOutputs[index].replaceAll(/\s+/g, " ").trim().toUpperCase();
 
       // Test that the output matches expected
       expect(hexOutput).toBe(expectedHex);
-      console.log("✓ Output matches expected hex");
 
       // Verify the compressed data is valid
       expect(compressed.length).toBeGreaterThan(0);
 
       // Verify that decompressing gives back the original data
-      try {
-        const redecompressed = decompressGen1(compressed);
-        expect(redecompressed).toStrictEqual(decompressedData);
-        console.log("✓ Decompression verification passed");
-      } catch (e) {
-        console.log("✗ Decompression verification failed:", e);
-      }
-
-      console.log("-".repeat(60));
+      const redecompressed = decompressGen1(compressed);
+      expect(redecompressed).toStrictEqual(decompressedData);
     });
-
-    // Also show which method produces the smallest output
-    let bestMethod = { swap: 0, mode: 1, index: 2 }; // Default to method 2 (swap=0, mode=1)
-    let bestSize = Infinity;
-    let bestHex = "";
-
-    methods.forEach((method, index) => {
-      const compressed = compressor.compressWithParams(
-        decompressedData,
-        width,
-        method.swap,
-        method.mode,
-      );
-      if (compressed.length < bestSize) {
-        bestSize = compressed.length;
-        bestMethod = { ...method, index: index + 1 };
-        bestHex = bytesToHex(compressed);
-      }
-    });
-
-    console.log("\n" + "=".repeat(60));
-    console.log(
-      `Best compression method: Method ${bestMethod.index} (swap=${bestMethod.swap}, mode=${bestMethod.mode})`,
-    );
-    console.log(`Best size: ${bestSize} bytes`);
-    console.log(`Best hex output:\n${bestHex}`);
   });
 });

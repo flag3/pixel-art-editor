@@ -171,10 +171,10 @@ describe("Gen2 Decompressor", () => {
     const compressed = new Uint8Array([
       // First write some data with specific bit patterns
       0x03,
-      0b10110000, // 0xB0
-      0b11110000, // 0xF0
-      0b00001111, // 0x0F
-      0b10101010, // 0xAA
+      0b1011_0000, // 0xB0
+      0b1111_0000, // 0xF0
+      0b0000_1111, // 0x0F
+      0b1010_1010, // 0xAA
       // Then flip the bits of these 4 bytes
       0xa3, // Command: FLIP (5<<5) + length-1 (3) for 4 bytes
       0x84, // Negative offset: -4 (0x80 | 0x04)
@@ -183,14 +183,14 @@ describe("Gen2 Decompressor", () => {
 
     const result = decompressGen2(compressed);
     const expected = new Uint8Array([
-      0b10110000, // 0xB0
-      0b11110000, // 0xF0
-      0b00001111, // 0x0F
-      0b10101010, // 0xAA
-      0b00001101, // 0x0D (0xB0 with bits flipped)
-      0b00001111, // 0x0F (0xF0 with bits flipped)
-      0b11110000, // 0xF0 (0x0F with bits flipped)
-      0b01010101, // 0x55 (0xAA with bits flipped)
+      0b1011_0000, // 0xB0
+      0b1111_0000, // 0xF0
+      0b0000_1111, // 0x0F
+      0b1010_1010, // 0xAA
+      0b0000_1101, // 0x0D (0xB0 with bits flipped)
+      0b0000_1111, // 0x0F (0xF0 with bits flipped)
+      0b1111_0000, // 0xF0 (0x0F with bits flipped)
+      0b0101_0101, // 0x55 (0xAA with bits flipped)
     ]);
     expect(result).toEqual(expected);
   });

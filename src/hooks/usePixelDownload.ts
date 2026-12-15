@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import type { Color } from "../types";
 import { readColorStyles } from "../utils/colorUtils";
 
-export const usePixelDownload = (pixels: Color[][]) => {
+export const usePixelDownload = (pixels: Array<Array<Color>>) => {
   const handleFileDownload = useCallback(() => {
     const canvas = document.createElement("canvas");
     canvas.width = pixels.length;

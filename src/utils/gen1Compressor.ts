@@ -66,11 +66,15 @@ export class Gen1Compressor {
     const processed = this.preprocess(input, swap, mode, width, height);
 
     // Create output bit array
-    const output: number[] = [];
+    const output: Array<number> = [];
 
     // Header: sprite dimensions + swap bit
-    for (let i = 3; i >= 0; i--) output.push((width >> i) & 1);
-    for (let i = 3; i >= 0; i--) output.push((height >> i) & 1);
+    for (let i = 3; i >= 0; i--) {
+      output.push((width >> i) & 1);
+    }
+    for (let i = 3; i >= 0; i--) {
+      output.push((height >> i) & 1);
+    }
     output.push(swap);
 
     const bp0 = swap;
@@ -83,8 +87,7 @@ export class Gen1Compressor {
     if (mode === 0) {
       output.push(0);
     } else {
-      output.push(1);
-      output.push(mode === 1 ? 0 : 1);
+      output.push(1, mode === 1 ? 0 : 1);
     }
 
     // Process bitplane 1
@@ -94,8 +97,12 @@ export class Gen1Compressor {
     return this.packBits(output);
   }
 
-  private convertToBitplanes(data: Uint8Array, width: number, height: number): number[][][] {
-    const bitplanes: number[][][] = [[], []];
+  private convertToBitplanes(
+    data: Uint8Array,
+    width: number,
+    height: number,
+  ): Array<Array<Array<number>>> {
+    const bitplanes: Array<Array<Array<number>>> = [[], []];
 
     // Initialize bitplanes
     for (let bp = 0; bp < 2; bp++) {
@@ -131,13 +138,16 @@ export class Gen1Compressor {
   }
 
   private preprocess(
-    input: number[][][],
+    input: Array<Array<Array<number>>>,
     swap: number,
     mode: number,
     width: number,
     height: number,
-  ): number[][][] {
-    const result: number[][][] = [input[0].map((row) => [...row]), input[1].map((row) => [...row])];
+  ): Array<Array<Array<number>>> {
+    const result: Array<Array<Array<number>>> = [
+      input[0].map((row) => [...row]),
+      input[1].map((row) => [...row]),
+    ];
 
     const bp0 = swap;
     const bp1 = 1 ^ swap;
@@ -178,8 +188,8 @@ export class Gen1Compressor {
   }
 
   private compressBitplane(
-    plane: number[][],
-    output: number[],
+    plane: Array<Array<number>>,
+    output: Array<number>,
     width: number,
     height: number,
   ): void {
@@ -233,8 +243,7 @@ export class Gen1Compressor {
             }
 
             if (x !== totalWidth - 2 || y !== totalHeight - 1) {
-              output.push(a);
-              output.push(b);
+              output.push(a, b);
               rle = false;
             }
             count = 0;
@@ -243,27 +252,24 @@ export class Gen1Compressor {
           // Not in RLE mode
           if (a === 0 && b === 0) {
             // Start RLE mode
-            output.push(0);
-            output.push(0);
+            output.push(0, 0);
             count = 1;
             rle = true;
             if (x === totalWidth - 2 && y === totalHeight - 1) {
               // Special case for end
-              output.push(0);
-              output.push(0);
+              output.push(0, 0);
             }
           } else {
             // Output literal bits
-            output.push(a);
-            output.push(b);
+            output.push(a, b);
           }
         }
       }
     }
   }
 
-  private packBits(bits: number[]): Uint8Array {
-    const bytes: number[] = [];
+  private packBits(bits: Array<number>): Uint8Array {
+    const bytes: Array<number> = [];
     const len = Math.ceil(bits.length / 8);
 
     for (let i = 0; i < len; i++) {

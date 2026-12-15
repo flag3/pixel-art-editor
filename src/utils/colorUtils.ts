@@ -1,6 +1,6 @@
 import type { Color, ColorCount } from "./../types";
 
-export const colorsByCount: Record<ColorCount, Color[]> = {
+export const colorsByCount: Record<ColorCount, Array<Color>> = {
   2: ["white", "black"],
   4: ["white", "lightgray", "darkgray", "black"],
 };

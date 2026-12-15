@@ -3,10 +3,10 @@ import type { Color, ColorCount, TileOrder, Compression, Size } from "../types";
 import { pixelsToHex, hexToPixelsWithDecompression } from "../utils/hexUtils";
 
 interface UseHexConversionProps {
-  pixels: Color[][];
+  pixels: Array<Array<Color>>;
   gridSize: Size;
   colorCount: ColorCount;
-  onDecodeSuccess: (pixels: Color[][], detectedSize?: Size) => void;
+  onDecodeSuccess: (pixels: Array<Array<Color>>, detectedSize?: Size) => void;
 }
 
 export interface HexConversionState {

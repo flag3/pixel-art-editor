@@ -55,8 +55,8 @@ export const clampViewTransform = (
 };
 
 /** Bresenham line between two grid cells, inclusive of both endpoints. */
-export const getLinePoints = (x0: number, y0: number, x1: number, y1: number): CellPoint[] => {
-  const points: CellPoint[] = [];
+export const getLinePoints = (x0: number, y0: number, x1: number, y1: number): Array<CellPoint> => {
+  const points: Array<CellPoint> = [];
   const dx = Math.abs(x1 - x0);
   const dy = Math.abs(y1 - y0);
   const stepX = x0 < x1 ? 1 : -1;

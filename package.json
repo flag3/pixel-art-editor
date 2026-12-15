@@ -8,8 +8,8 @@
     "build": "tsc -b && vite build",
     "fmt": "oxfmt --check",
     "fmt:fix": "oxfmt",
-    "lint": "oxlint --type-aware --type-check",
-    "lint:fix": "oxlint --type-aware --type-check --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "preview": "vite preview",
     "test": "vitest"
   },
@@ -21,13 +21,14 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@nkzw/oxlint-config": "^4.2.1",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "oxfmt": "^0.58.0",
-    "oxlint": "^1.71.0",
-    "oxlint-tsgolint": "^0.24.0",
+    "oxlint": "^1.97.0",
+    "tsrs": "^7.1.0-rc.3",
     "typescript": "~6.0.2",
     "vite": "^8.1.1",
     "vitest": "^4.1.10"
