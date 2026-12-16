@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import type { Color } from "../types";
-import { readColorStyles } from "../utils/colorUtils";
+import type { Color } from "../color/types";
+import { readColorStyles } from "../color/palette";
 
 export const usePixelDownload = (pixels: Array<Array<Color>>) => {
   const handleFileDownload = useCallback(() => {

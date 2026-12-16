@@ -3,7 +3,7 @@ import {
   pinchViewTransform,
   type PinchSample,
   type ViewTransform,
-} from "../utils/gridUtils";
+} from "./geometry";
 import { useCallback, useEffect, useRef } from "react";
 
 const IDENTITY: ViewTransform = { scale: 1, tx: 0, ty: 0 };

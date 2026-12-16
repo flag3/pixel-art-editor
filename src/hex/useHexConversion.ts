@@ -1,6 +1,9 @@
 import { useState, useCallback } from "react";
-import type { Color, ColorCount, TileOrder, Compression, Size } from "../types";
-import { pixelsToHex, hexToPixelsWithDecompression } from "../utils/hexUtils";
+import type { Color, ColorCount } from "../color/types";
+import type { TileOrder } from "./types";
+import type { Compression } from "../compression/types";
+import type { Size } from "../pixels/types";
+import { pixelsToHex, hexToPixelsWithDecompression } from "./pixelHex";
 
 interface UseHexConversionProps {
   pixels: Array<Array<Color>>;

@@ -1,5 +1,5 @@
 import { compressGen1 } from "./gen1Compressor";
-import { hexToBytes } from "./hexUtils";
+import { hexToBytes } from "../hex/pixelHex";
 import { Gen1Decompressor, decompressGen1 } from "./gen1Decompressor";
 import { describe, it, expect } from "vitest";
 

@@ -1,5 +1,5 @@
 import "./App.css";
-import PixelArtEditor from "./components/PixelArtEditor";
+import PixelArtEditor from "./PixelArtEditor";
 
 function App() {
   return <PixelArtEditor />;

@@ -1,6 +1,6 @@
-import { usePanZoom } from "../hooks/usePanZoom";
-import type { Color } from "../types";
-import { getLinePoints, type CellPoint } from "../utils/gridUtils";
+import { usePanZoom } from "./usePanZoom";
+import type { Color } from "../color/types";
+import { getLinePoints, type CellPoint } from "./geometry";
 import { useCallback, useEffect, useRef } from "react";
 
 interface GridProps {

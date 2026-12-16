@@ -1,4 +1,4 @@
-import { clampViewTransform, getLinePoints, pinchViewTransform } from "./gridUtils";
+import { clampViewTransform, getLinePoints, pinchViewTransform } from "./geometry";
 import { describe, expect, test } from "vitest";
 
 describe("getLinePoints", () => {

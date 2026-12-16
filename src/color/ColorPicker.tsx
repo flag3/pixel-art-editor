@@ -1,6 +1,6 @@
 import { Stack } from "@primer/react";
-import type { Color, ColorCount } from "../types";
-import { colorsByCount } from "../utils/colorUtils";
+import type { Color, ColorCount } from "./types";
+import { colorsByCount } from "./palette";
 
 interface ColorPickerProps {
   colorCount: ColorCount;

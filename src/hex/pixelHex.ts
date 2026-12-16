@@ -1,8 +1,11 @@
-import type { Color, ColorCount, TileOrder, Size, Compression } from "../types";
-import { compressGen1 } from "./gen1Compressor";
-import { decompressGen1 } from "./gen1Decompressor";
-import { compressGen2 } from "./gen2Compressor";
-import { decompressGen2 } from "./gen2Decompressor";
+import type { Color, ColorCount } from "../color/types";
+import type { TileOrder } from "./types";
+import type { Size } from "../pixels/types";
+import type { Compression } from "../compression/types";
+import { compressGen1 } from "../compression/gen1Compressor";
+import { decompressGen1 } from "../compression/gen1Decompressor";
+import { compressGen2 } from "../compression/gen2Compressor";
+import { decompressGen2 } from "../compression/gen2Decompressor";
 
 export const hexToBytes = (hex: string): Uint8Array => {
   const cleanHex = hex.replaceAll(/\s+/g, "").replace(/^0x/i, "").toUpperCase();

@@ -1,4 +1,10 @@
-import type { SelectOption, TileOrder, Compression } from "../types";
+export interface SelectOption<T = string> {
+  value: T;
+  label: string;
+}
+
+import type { TileOrder } from "../hex/types";
+import type { Compression } from "../compression/types";
 
 export const colorCountOptions: Array<SelectOption> = [
   { value: "4", label: "4" },

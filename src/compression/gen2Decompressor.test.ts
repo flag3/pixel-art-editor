@@ -1,5 +1,5 @@
 import { decompressGen2 } from "./gen2Decompressor";
-import { hexToBytes } from "./hexUtils";
+import { hexToBytes } from "../hex/pixelHex";
 import { describe, it, expect } from "vitest";
 
 describe("Gen2 Decompressor", () => {

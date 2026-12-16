@@ -1,5 +1,6 @@
-import type { Color, Size } from "../types";
-import { createInitialPixels } from "../utils/hexUtils";
+import type { Color } from "../color/types";
+import type { Size } from "./types";
+import { createInitialPixels } from "../hex/pixelHex";
 import { useState, useCallback } from "react";
 
 export interface PixelState {

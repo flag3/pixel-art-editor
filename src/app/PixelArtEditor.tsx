@@ -1,19 +1,21 @@
-import { usePixelState } from "../hooks/usePixelState";
-import { useHexConversion } from "../hooks/useHexConversion";
-import { usePixelDownload } from "../hooks/usePixelDownload";
-import type { Color, ColorCount, SelectOption, Size } from "../types";
+import { usePixelState } from "../pixels/usePixelState";
+import { useHexConversion } from "../hex/useHexConversion";
+import { usePixelDownload } from "../image/usePixelDownload";
+import type { Color, ColorCount } from "../color/types";
+import type { SelectOption } from "./options";
+import type { Size } from "../pixels/types";
 import {
   colorCountOptions,
   tileOrderOptions,
   compressionOptions,
   widthOptions,
   heightOptions,
-} from "../constants/options";
-import { createInitialPixels } from "../utils/hexUtils";
-import type { CellPoint } from "../utils/gridUtils";
-import { ColorPicker } from "./ColorPicker";
-import { Grid } from "./Grid";
-import { useFileUpload } from "../hooks/useFileUpload";
+} from "./options";
+import { createInitialPixels } from "../hex/pixelHex";
+import type { CellPoint } from "../canvas/geometry";
+import { ColorPicker } from "../color/ColorPicker";
+import { Grid } from "../canvas/Grid";
+import { useFileUpload } from "../image/useFileUpload";
 import { Icon } from "@iconify/react";
 import {
   ButtonGroup,

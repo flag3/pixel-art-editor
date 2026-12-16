@@ -1,5 +1,5 @@
-import type { Color } from "./../types";
-import { pixelsToHex, hexToPixels } from "./hexUtils.ts";
+import type { Color } from "../color/types";
+import { pixelsToHex, hexToPixels } from "./pixelHex.ts";
 import { expect, describe, it } from "vitest";
 
 const testFourColorPixel = [
@@ -584,7 +584,7 @@ const testTwoColorPixel = [
   ],
 ] as Array<Array<Color>>;
 
-describe("hexUtils", () => {
+describe("pixelHex", () => {
   describe("pixelsToHex", () => {
     it("should correctly convert pixels to hex for rows order with 4 colors", () => {
       const tileOrder = "rows";

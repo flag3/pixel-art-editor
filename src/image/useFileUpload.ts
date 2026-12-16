@@ -1,6 +1,7 @@
 import { useRef } from "react";
-import type { Color, ColorCount, Size } from "../types";
-import { createColorMatcher } from "../utils/colorUtils";
+import type { Color, ColorCount } from "../color/types";
+import type { Size } from "../pixels/types";
+import { createColorMatcher } from "../color/palette";
 
 interface UseFileUploadProps {
   colorCount: ColorCount;
